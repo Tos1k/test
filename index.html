@@ -1,10 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title> Пример простой страницы html</title>
+    <title>Калькулятор</title>
 </head>
 <body>
-    Я НЕРЕАЛЬНО КРУТ И МОЙ РЕСПЕКТ БЕЗ МЕРЫ :)
+    <h2>Сложение двух чисел</h2>
+
+    <div>
+        <label>Первое число:</label>
+        <input type="number" id="num1">
+    </div>
+
+    <div>
+        <label>Второе число:</label>
+        <input type="number" id="num2">
+    </div>
+
+    <button onclick="calculate()">Вычислить сумму</button>
+
+    <div id="result"></div>
+
+    <script>
+        async function calculate() {
+            const num1 = parseFloat(document.getElementById("num1").value);
+            const num2 = parseFloat(document.getElementById("num2").value);
+
+            const response = await fetch("http://localhost:8000/calculate", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ num1, num2 })
+            });
+
+            const data = await response.json();
+            document.getElementById("result").textContent = "Результат: " + data.result;
+        }
+    </script>
 </body>
 </html>
